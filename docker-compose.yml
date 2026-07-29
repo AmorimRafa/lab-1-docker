@@ -1,0 +1,13 @@
+services:
+  apache-lab:
+    image: httpd:latest
+    volumes:
+      - ./website:/usr/local/apache2/htdocs
+    ports:
+      - "80:80"
+    networks:
+      - lab-1
+
+networks:
+  lab-1:
+    driver: bridge
